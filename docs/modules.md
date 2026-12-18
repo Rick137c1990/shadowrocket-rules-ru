@@ -39,7 +39,8 @@ https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadow
 
 - **Policy:** `DIRECT`
 - **Profiles:** minimal, advanced, full
-- **Purpose:** government portals, banks, payments, marketplaces, telecom,
+- **Purpose:** government portals, banks, payments, hospitals, clinics, laboratories,
+  pharmacies, jewelers, retail stores, marketplaces, telecom,
   transport, education, and Russian streaming services.
 - **Use it when:** these services require a Russian IP or behave poorly through a
   foreign proxy.
