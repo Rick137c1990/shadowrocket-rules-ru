@@ -14,8 +14,8 @@ Russia.
 
 1. Install Shadowrocket and add your own working proxy server.
 2. Choose [`minimal.conf`](shadowrocket/builds/minimal.conf),
-   [`advanced.conf`](shadowrocket/builds/advanced.conf), or
-   [`full.conf`](shadowrocket/builds/full.conf).
+   [`advanced.conf`](shadowrocket/builds/advanced.conf),
+   [`full.conf`](shadowrocket/builds/full.conf), [`full_plus.conf`](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/builds/full_plus.conf).
 3. Open the file on GitHub, tap **Raw**, and copy the URL.
 4. Import that URL into Shadowrocket and enable the downloaded configuration.
 5. Test both a `DIRECT` destination and a service expected to use `PROXY`.
@@ -64,6 +64,7 @@ server, VPN subscription, credentials, or network access.
 | [`minimal.conf`](shadowrocket/builds/minimal.conf) | Unmatched traffic uses `DIRECT` | Only common social, messaging, and streaming services use `PROXY` |
 | [`advanced.conf`](shadowrocket/builds/advanced.conf) | Unmatched traffic uses `PROXY` | Russian services stay direct; other traffic uses the proxy |
 | [`full.conf`](shadowrocket/builds/full.conf) | Unmatched traffic uses `PROXY` | Advanced profile plus privacy, crypto, and URL rewrites |
+| [`full_plus.conf`](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/builds/full_plus.conf) | `FINAL,PROXY` | Full with independent routing for Apple and GitHub |
 
 ### Independent modules
 
@@ -81,13 +82,19 @@ profiles.
 - [Custom rules and syntax](docs/manual.md)
 - [Changelog](CHANGELOG.md)
 
+## Full Plus · Apple & GitHub
+
+Use configuration routing and open proxy groups. Select `PROXY` (default) or `DIRECT` separately for Apple and GitHub. Wi-Fi detection via captive.apple.com stays direct. Disabling a standalone module restores the profile rules, usually PROXY in full. Avoid stacking these modules on full_plus.
+
+[`41-apple.conf`](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/41-apple.conf) · [`42-github.conf`](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/42-github.conf)
+
 ## Repository layout
 
 ```text
 shadowrocket/
 ├── base/                  # common configuration foundation
 ├── modules/               # independent, switchable modules
-├── builds/                # generated minimal, advanced, and full profiles
+├── builds/                # generated minimal, advanced, full and full_plus profiles
 ├── catalog/               # compact module index and Raw URL prefix
 └── custom/                # template for personal rules
 scripts/

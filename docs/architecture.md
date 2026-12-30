@@ -9,7 +9,7 @@ This document explains how the repository turns independent Shadowrocket modules
 The project supports two equally important usage modes:
 
 1. **Standalone modules.** A user can import a module into Shadowrocket and enable or disable it with one tap.
-2. **Ready-made profiles.** A user who does not want to assemble modules can import `minimal.conf`, `advanced.conf`, or `full.conf`.
+2. **Ready-made profiles.** A user who does not want to assemble modules can import `minimal.conf`, `advanced.conf`, or `full.conf`, `full_plus.conf`.
 
 For this reason, modules are intentionally self-contained. The same domain may appear in several modules when each module needs it to work independently. Exact duplicates are removed only while ready-made profiles are generated.
 
@@ -40,7 +40,7 @@ base.conf + selected standalone modules
           build-configs.sh
                   │
                   ▼
-      minimal / advanced / full
+      minimal / advanced / full / full_plus
                   │
           ┌───────┴────────┐
           ▼                ▼
@@ -122,7 +122,7 @@ On every push and pull request, `.github/workflows/validate.yml` rebuilds profil
 git diff --exit-code
 ```
 
-The final command fails when generated profiles differ from the committed files. This prevents source-module changes from being merged without updating `minimal.conf`, `advanced.conf`, and `full.conf`.
+The final command fails when generated profiles differ from the committed files. This prevents source-module changes from being merged without updating `minimal.conf`, `advanced.conf`, and `full.conf`, `full_plus.conf`.
 
 Domain health runs separately because it depends on the network and should not block deterministic configuration checks.
 

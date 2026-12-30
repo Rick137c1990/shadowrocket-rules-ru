@@ -15,7 +15,7 @@ optional modules.
 | VK, Mail.ru, OK, and MAX directly | `25-vk.conf` |
 | Yandex services directly | `26-yandex.conf` |
 | Telegram, WhatsApp, Discord, Instagram, and other social services via proxy | `30-social-messaging.conf` |
-| ChatGPT, Claude, Gemini, GitHub, and developer services via proxy | `40-ai-developer.conf` |
+| ChatGPT, Claude, Gemini, and developer services via proxy | `40-ai-developer.conf` |
 | YouTube, Netflix, Spotify, Twitch, and other streaming via proxy | `50-streaming.conf` |
 | Privacy, security, VPN, and crypto services via proxy | `60-privacy-crypto.conf` |
 | Google China URL redirects | `90-rewriters.conf` |
@@ -30,7 +30,7 @@ https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadow
 ## `10-geo-ru.conf` — Geo RU Direct
 
 - **Policy:** `DIRECT`
-- **Profiles:** minimal, advanced, full
+- **Profiles:** minimal, advanced, full, full_plus
 - **Purpose:** sends `.ru`, `.su`, `.рф`, and Russian GeoIP ranges directly.
 - **Use it when:** most Russian destinations should bypass the proxy.
 - **Caution:** broad country rules must come after narrow `PROXY` exceptions.
@@ -38,7 +38,7 @@ https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadow
 ## `20-russian-services.conf` — Russian Services Direct
 
 - **Policy:** `DIRECT`
-- **Profiles:** minimal, advanced, full
+- **Profiles:** minimal, advanced, full, full_plus
 - **Purpose:** government portals, banks, payments, hospitals, clinics, laboratories,
   pharmacies, jewelers, retail stores, marketplaces, telecom,
   transport, education, and Russian streaming services.
@@ -49,7 +49,7 @@ https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadow
 ## `25-vk.conf` — VK Ecosystem Direct
 
 - **Policy:** `DIRECT`
-- **Profiles:** advanced, full
+- **Profiles:** advanced, full, full_plus
 - **Purpose:** VK, Mail.ru, Odnoklassniki, MAX, authentication, and CDN domains.
 - **Use it when:** the whole VK ecosystem should consistently use a direct route.
 - **Overlap:** some domains can already match Geo RU; explicit entries also cover
@@ -58,7 +58,7 @@ https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadow
 ## `26-yandex.conf` — Yandex Ecosystem Direct
 
 - **Policy:** `DIRECT`
-- **Profiles:** advanced, full
+- **Profiles:** advanced, full, full_plus
 - **Purpose:** Yandex core domains, cloud, CDN, regional services, Kinopoisk,
   Auto.ru, Edadeal, and Dzen.
 - **Use it when:** Yandex logins, media, maps, or cloud services should not switch
@@ -68,7 +68,7 @@ https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadow
 ## `30-social-messaging.conf` — Social and Messaging Proxy
 
 - **Policy:** `PROXY`
-- **Profiles:** minimal, advanced, full
+- **Profiles:** minimal, advanced, full, full_plus
 - **Purpose:** Telegram, WhatsApp, Meta platforms, X, Discord, TikTok, Viber,
   Signal, Snapchat, LinkedIn, and Google Meet.
 - **Use it when:** international social networks and messengers need one
@@ -79,17 +79,23 @@ https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadow
 ## `40-ai-developer.conf` — AI and Developer Proxy
 
 - **Policy:** `PROXY`
-- **Profiles:** advanced, full
-- **Purpose:** OpenAI, Claude, Gemini, Perplexity, Copilot, Grok, GitHub, GitLab,
+- **Profiles:** advanced, full, full_plus
+- **Purpose:** OpenAI, Claude, Gemini, Perplexity, Copilot, Grok, GitLab,
   Docker, npm, PyPI, Stack Overflow, Notion, and Medium.
 - **Use it when:** AI and development tools should share the same proxy location.
 - **Caution:** Google rules are intentionally narrow and do not proxy all Google
   traffic.
 
+## Full Plus · Apple & GitHub
+
+Use configuration routing and open proxy groups. Select `PROXY` (default) or `DIRECT` separately for Apple and GitHub. Wi-Fi detection via captive.apple.com stays direct. Disabling a standalone module restores the profile rules, usually PROXY in full. Avoid stacking these modules on full_plus.
+
+[`41-apple.conf`](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/41-apple.conf) · [`42-github.conf`](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/42-github.conf)
+
 ## `50-streaming.conf` — Streaming Proxy
 
 - **Policy:** `PROXY`
-- **Profiles:** minimal, advanced, full
+- **Profiles:** minimal, advanced, full, full_plus
 - **Purpose:** YouTube, Netflix, Spotify, Twitch, Disney+, Max, SoundCloud, and
   their media/CDN domains.
 - **Use it when:** video and music services need a foreign route.
@@ -99,7 +105,7 @@ https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadow
 ## `60-privacy-crypto.conf` — Privacy and Crypto Proxy
 
 - **Policy:** `PROXY`
-- **Profiles:** full
+- **Profiles:** full, full_plus
 - **Purpose:** secure mail, Signal/Session, Tor, privacy search, password managers,
   VPN websites, crypto exchanges and wallets, and leak-test sites.
 - **Use it when:** these categories should share a stable foreign route.
@@ -110,7 +116,7 @@ https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadow
 ## `90-rewriters.conf` — Optional Rewriters
 
 - **Policy:** URL Rewrite
-- **Profiles:** full
+- **Profiles:** full, full_plus
 - **Purpose:** redirects Google China domains to global Google.
 - **Use it when:** this specific redirect is needed.
 - **Caution:** URL rewrites change requests; review every expression before use.

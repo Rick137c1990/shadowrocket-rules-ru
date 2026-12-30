@@ -14,8 +14,8 @@
 
 1. Установите Shadowrocket и добавьте собственный рабочий прокси-сервер.
 2. Выберите [`minimal.conf`](shadowrocket/builds/minimal.conf),
-   [`advanced.conf`](shadowrocket/builds/advanced.conf) или
-   [`full.conf`](shadowrocket/builds/full.conf).
+   [`advanced.conf`](shadowrocket/builds/advanced.conf),
+   [`full.conf`](shadowrocket/builds/full.conf), [`full_plus.conf`](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/builds/full_plus.conf).
 3. Откройте файл на GitHub, нажмите **Raw** и скопируйте URL.
 4. Импортируйте этот URL в Shadowrocket и включите загруженную конфигурацию.
 5. Проверьте сайт, который должен открываться через `DIRECT`, и сервис, который
@@ -66,6 +66,7 @@ GeoIP, протоколам и правилам перенаправления.
 | [`minimal.conf`](shadowrocket/builds/minimal.conf) | Неопознанный трафик использует `DIRECT` | Через `PROXY` идут только распространённые соцсети, мессенджеры и streaming-сервисы |
 | [`advanced.conf`](shadowrocket/builds/advanced.conf) | Неопознанный трафик использует `PROXY` | Российские сервисы работают напрямую, остальной трафик идёт через прокси |
 | [`full.conf`](shadowrocket/builds/full.conf) | Неопознанный трафик использует `PROXY` | Advanced плюс privacy, crypto и URL Rewrite |
+| [`full_plus.conf`](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/builds/full_plus.conf) | `FINAL,PROXY` | Full с независимым выбором маршрута для Apple и GitHub |
 
 ### Независимые модули
 
@@ -83,13 +84,19 @@ streaming или временно отключить модуль социаль
 - [Синтаксис и собственные правила](docs/manual.ru.md)
 - [История изменений](CHANGELOG.md)
 
+## Full Plus · Apple & GitHub
+
+В режиме маршрутизации по конфигурации откройте группы прокси. Для Apple и GitHub по отдельности выберите `PROXY` (по умолчанию) или `DIRECT`. Проверка Wi-Fi через captive.apple.com остаётся прямой. При использовании отдельных модулей их отключение возвращает обычные правила профиля. В full это обычно PROXY. Не подключайте эти модули поверх full_plus.
+
+[`41-apple.conf`](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/41-apple.conf) · [`42-github.conf`](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/42-github.conf)
+
 ## Структура репозитория
 
 ```text
 shadowrocket/
 ├── base/                  # общая основа конфигурации
 ├── modules/               # независимые модули, которые можно переключать
-├── builds/                # готовые профили minimal, advanced и full
+├── builds/                # готовые профили minimal, advanced, full и full_plus
 ├── catalog/               # краткий индекс модулей и Raw-ссылки
 └── custom/                # шаблон собственных правил
 scripts/
