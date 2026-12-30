@@ -41,9 +41,21 @@ generate_build() {
 
   append_rules "$rule_source" "$base_file" "base/base.conf"
 
-  local module
+  local module group groups="$build_tmp/$build_name.groups"
   for module in "$@"; do
-    append_rules "$rule_source" "$modules_dir/$module" "modules/$module"
+    case "$module" in
+      41-apple.conf) group=Apple ;;
+      42-github.conf) group=GitHub ;;
+      *) group="" ;;
+    esac
+    if [[ -n "$group" ]]; then
+      printf '%s = select,PROXY,DIRECT\n' "$group" >> "$groups"
+      printf '\n# Source: modules/%s\n' "$module" >> "$rule_source"
+      extract_section "$modules_dir/$module" Rule |
+        sed "s/,PROXY$/,$group/" >> "$rule_source"
+    else
+      append_rules "$rule_source" "$modules_dir/$module" "modules/$module"
+    fi
     if grep -q '^\[URL Rewrite\]$' "$modules_dir/$module"; then
       extract_section "$modules_dir/$module" "URL Rewrite" >> "$rewrite_source"
     fi
@@ -53,9 +65,13 @@ generate_build() {
     printf '#!name=Shadowrocket Rules RU — %s\n' "$display_name"
     printf '#!desc=Generated profile. Do not edit; use scripts/build-configs.sh\n'
     printf '#!author=Sergey Nazarov\n'
-    printf '#!updated=2026-08-04\n\n'
+    printf '#!updated=2026-12-30\n\n'
     printf '[General]\n'
     extract_section "$base_file" General
+    if [[ -s "$groups" ]]; then
+      printf '\n[Proxy Group]\n'
+      cat "$groups"
+    fi
     printf '\n[Rule]\n'
     # Preserve source comments while removing exact duplicate rules in first-seen order.
     awk '
@@ -91,15 +107,18 @@ generate_build advanced Advanced PROXY \
   10-geo-ru.conf
 
 # FULL adds privacy, security, crypto, and optional URL rewrites.
-generate_build full Full PROXY \
-  30-social-messaging.conf \
-  40-ai-developer.conf \
-  50-streaming.conf \
-  60-privacy-crypto.conf \
-  20-russian-services.conf \
-  25-vk.conf \
-  26-yandex.conf \
-  10-geo-ru.conf \
+full_modules=(
+  30-social-messaging.conf
+  40-ai-developer.conf
+  50-streaming.conf
+  60-privacy-crypto.conf
+  20-russian-services.conf
+  25-vk.conf
+  26-yandex.conf
+  10-geo-ru.conf
   90-rewriters.conf
+)
+generate_build full Full PROXY "${full_modules[@]}"
+generate_build full_plus "Full Plus" PROXY 41-apple.conf 42-github.conf "${full_modules[@]}"
 
-printf 'Generated minimal.conf, advanced.conf, and full.conf\n'
+printf 'Generated minimal.conf, advanced.conf, full.conf and full_plus.conf\n'

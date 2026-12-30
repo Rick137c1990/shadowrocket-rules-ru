@@ -106,6 +106,19 @@ def validate_file(path: Path) -> list[str]:
             issues.append(error(path, line.number, message))
 
     raw_rule_lines = config.sections.get("Rule", [])
+    groups = set()
+    for line in config.sections.get("Proxy Group", []):
+        match = re.fullmatch(r"(Apple|GitHub) = select,PROXY,DIRECT", line.text)
+        if not match or match[1] in groups:
+            issues.append(error(path, line.number, "invalid or duplicate proxy group"))
+        else:
+            groups.add(match[1])
+    if kind == "build" and path.name == "full_plus.conf":
+        if groups != {"Apple", "GitHub"}:
+            issues.append(error(path, None, "full_plus requires both service groups"))
+    elif "Proxy Group" in config.sections:
+        issues.append(error(path, None, "unexpected proxy groups"))
+
     parsed_rules = []
     for line in raw_rule_lines:
         rule = parse_rule(line)
@@ -113,7 +126,7 @@ def validate_file(path: Path) -> list[str]:
             issues.append(error(path, line.number, f"unknown rule type {line.text.split(',', 1)[0]}"))
             continue
         parsed_rules.append(rule)
-        if rule.policy not in POLICIES:
+        if rule.policy not in POLICIES | groups:
             issues.append(error(path, line.number, f"unsupported policy {rule.policy!r}"))
         if rule.kind in DOMAIN_RULES:
             expected = 3
@@ -162,7 +175,7 @@ def validate_generated_sync() -> list[str]:
             env={**os.environ, "BUILD_OUTPUT_DIR": str(output)},
             stdout=subprocess.DEVNULL,
         )
-        expected_names = {"minimal.conf", "advanced.conf", "full.conf"}
+        expected_names = {"minimal.conf", "advanced.conf", "full.conf", "full_plus.conf"}
         actual_names = {path.name for path in (CONFIG_ROOT / "builds").glob("*.conf")}
         if actual_names != expected_names:
             issues.append(error(CONFIG_ROOT / "builds", None, f"expected builds {sorted(expected_names)}, found {sorted(actual_names)}"))

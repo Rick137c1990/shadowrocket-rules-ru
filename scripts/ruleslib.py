@@ -8,7 +8,7 @@ from pathlib import Path
 import ipaddress
 import re
 
-ALLOWED_SECTIONS = {"General", "Rule", "Host", "URL Rewrite"}
+ALLOWED_SECTIONS = {"General", "Rule", "Host", "URL Rewrite", "Proxy Group"}
 DOMAIN_RULES = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD"}
 IP_RULES = {"IP-CIDR", "IP-CIDR6"}
 POLICIES = {"DIRECT", "PROXY", "REJECT"}
