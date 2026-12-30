@@ -23,7 +23,7 @@
 Используйте этот способ для самой простой установки.
 
 1. Выберите файл в [`shadowrocket/builds`](../shadowrocket/builds):
-   `minimal.conf`, `advanced.conf` или `full.conf`.
+   `minimal.conf`, `advanced.conf` или `full.conf`, `full_plus.conf`.
 2. Откройте файл на GitHub и нажмите **Raw**.
 3. Скопируйте Raw URL.
 4. В Shadowrocket откройте вкладку **Настройка** и через действие загрузки или

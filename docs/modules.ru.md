@@ -15,7 +15,7 @@
 | VK, Mail.ru, OK и MAX напрямую | `25-vk.conf` |
 | Сервисы Яндекса напрямую | `26-yandex.conf` |
 | Telegram, WhatsApp, Discord, Instagram и другие социальные сервисы через прокси | `30-social-messaging.conf` |
-| ChatGPT, Claude, Gemini, GitHub и инструменты разработчика через прокси | `40-ai-developer.conf` |
+| ChatGPT, Claude, Gemini и инструменты разработчика через прокси | `40-ai-developer.conf` |
 | YouTube, Netflix, Spotify, Twitch и другой streaming через прокси | `50-streaming.conf` |
 | Privacy, security, VPN и crypto-сервисы через прокси | `60-privacy-crypto.conf` |
 | Перенаправление китайских доменов Google | `90-rewriters.conf` |
@@ -30,7 +30,7 @@ https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadow
 ## `10-geo-ru.conf` — российские домены и GeoIP
 
 - **Политика:** `DIRECT`.
-- **Сборки:** minimal, advanced, full.
+- **Сборки:** minimal, advanced, full, full_plus.
 - **Назначение:** направляет `.ru`, `.su`, `.рф` и российские GeoIP-диапазоны напрямую.
 - **Когда включать:** если большинство российских ресурсов должны обходить прокси.
 - **Особенность:** общие правила страны должны находиться после точных исключений `PROXY`.
@@ -38,7 +38,7 @@ https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadow
 ## `20-russian-services.conf` — российские сервисы
 
 - **Политика:** `DIRECT`.
-- **Сборки:** minimal, advanced, full.
+- **Сборки:** minimal, advanced, full, full_plus.
 - **Назначение:** государственные порталы, банки, платежи, больницы, частные клиники, лаборатории,
   аптеки, ювелирные сети, розничные магазины, маркетплейсы, операторы,
   транспорт, образование и российские медиасервисы.
@@ -49,7 +49,7 @@ https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadow
 ## `25-vk.conf` — экосистема VK
 
 - **Политика:** `DIRECT`.
-- **Сборки:** advanced, full.
+- **Сборки:** advanced, full, full_plus.
 - **Назначение:** VK, Mail.ru, Одноклассники, MAX, авторизация и CDN.
 - **Когда включать:** если вся экосистема VK должна использовать единый прямой маршрут.
 - **Пересечение:** часть доменов уже покрывается Geo RU, но явные правила сохраняют
@@ -58,7 +58,7 @@ https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadow
 ## `26-yandex.conf` — экосистема Яндекса
 
 - **Политика:** `DIRECT`.
-- **Сборки:** advanced, full.
+- **Сборки:** advanced, full, full_plus.
 - **Назначение:** основные домены Яндекса, облако, CDN, региональные сервисы,
   Кинопоиск, Auto.ru, Едадил и Дзен.
 - **Когда включать:** если авторизация, карты, медиа и облако не должны менять маршрут.
@@ -67,7 +67,7 @@ https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadow
 ## `30-social-messaging.conf` — соцсети и мессенджеры
 
 - **Политика:** `PROXY`.
-- **Сборки:** minimal, advanced, full.
+- **Сборки:** minimal, advanced, full, full_plus.
 - **Назначение:** Telegram, WhatsApp, Meta, X, Discord, TikTok, Viber, Signal,
   Snapchat, LinkedIn и Google Meet.
 - **Когда включать:** если зарубежным соцсетям и мессенджерам нужен один
@@ -79,16 +79,22 @@ https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadow
 ## `40-ai-developer.conf` — AI и разработка
 
 - **Политика:** `PROXY`.
-- **Сборки:** advanced, full.
-- **Назначение:** OpenAI, Claude, Gemini, Perplexity, Copilot, Grok, GitHub,
+- **Сборки:** advanced, full, full_plus.
+- **Назначение:** OpenAI, Claude, Gemini, Perplexity, Copilot, Grok,
   GitLab, Docker, npm, PyPI, Stack Overflow, Notion и Medium.
 - **Когда включать:** если AI и инструменты разработчика должны использовать один регион.
 - **Особенность:** правила Google сделаны узкими и не направляют через прокси весь Google.
 
+## Full Plus · Apple & GitHub
+
+В режиме маршрутизации по конфигурации откройте группы прокси. Для Apple и GitHub по отдельности выберите `PROXY` (по умолчанию) или `DIRECT`. Проверка Wi-Fi через captive.apple.com остаётся прямой. При использовании отдельных модулей их отключение возвращает обычные правила профиля. В full это обычно PROXY. Не подключайте эти модули поверх full_plus.
+
+[`41-apple.conf`](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/41-apple.conf) · [`42-github.conf`](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/42-github.conf)
+
 ## `50-streaming.conf` — видео и музыка
 
 - **Политика:** `PROXY`.
-- **Сборки:** minimal, advanced, full.
+- **Сборки:** minimal, advanced, full, full_plus.
 - **Назначение:** YouTube, Netflix, Spotify, Twitch, Disney+, Max, SoundCloud и CDN.
 - **Когда включать:** если зарубежным медиасервисам нужен иностранный маршрут.
 - **Особенность:** streaming расходует много прокси-трафика, а каталог контента
@@ -97,7 +103,7 @@ https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadow
 ## `60-privacy-crypto.conf` — privacy и crypto
 
 - **Политика:** `PROXY`.
-- **Сборки:** full.
+- **Сборки:** full, full_plus.
 - **Назначение:** защищённая почта, Signal/Session, Tor, приватный поиск,
   менеджеры паролей, VPN-сайты, биржи, кошельки и тесты утечек.
 - **Когда включать:** если этим категориям нужен стабильный зарубежный маршрут.
@@ -108,7 +114,7 @@ https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadow
 ## `90-rewriters.conf` — необязательные перенаправления
 
 - **Политика:** URL Rewrite.
-- **Сборки:** full.
+- **Сборки:** full, full_plus.
 - **Назначение:** перенаправляет китайские домены Google на глобальный Google.
 - **Когда включать:** только если требуется именно это перенаправление.
 - **Особенность:** URL Rewrite изменяет запросы — каждое выражение нужно проверять.

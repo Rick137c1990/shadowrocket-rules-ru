@@ -23,7 +23,7 @@ subscription, credentials, or network access.
 Use this option when you want the simplest setup.
 
 1. Choose one of the files in [`shadowrocket/builds`](../shadowrocket/builds):
-   `minimal.conf`, `advanced.conf`, or `full.conf`.
+   `minimal.conf`, `advanced.conf`, or `full.conf`, `full_plus.conf`.
 2. Open the file on GitHub and tap **Raw**.
 3. Copy the Raw URL.
 4. In Shadowrocket, open the **Config** tab and use the download/import action to
