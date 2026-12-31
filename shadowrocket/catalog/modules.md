@@ -8,9 +8,7 @@ The detailed module guide has moved to:
 Raw URL prefix:
 
 ```text
-https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/
+https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/v2/
 ```
 
-Modules are intentionally self-contained. Identical rules may occur in several
-modules so that each module can be enabled or disabled independently. Generated
-profiles remove identical duplicates automatically.
+Use these modules with Custom 2.0 in ascending order. Standard already includes them. The 1.x paths remain available for existing installs.
