@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-31
+
+- Added Standard and Custom with the same Apple and GitHub selectors and FINAL,PROXY.
+- Split routing into 19 core modules. Added an explicit TDM exception and placed GeoIP last among modules.
+- Added ordered assembly tests, migration checks and bilingual setup guides.
+- Retained all four legacy profile URLs and original defaults. URL rewrites and QUIC blocking are excluded from v2.
+
 ## [1.0.0] - 2026-08-05
 
 ### Added

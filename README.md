@@ -1,27 +1,30 @@
-# Shadowrocket Rules RU
+# Shadowrocket Rules RU 2.0
 
 [English](README.md) | [Русский](README.ru.md)
 
 [![Validate rules](https://github.com/Rick137c1990/shadowrocket-rules-ru/actions/workflows/validate.yml/badge.svg)](https://github.com/Rick137c1990/shadowrocket-rules-ru/actions/workflows/validate.yml)
 
-> **Project status: actively maintained.** The rule set will continue to evolve
-> while access restrictions and service infrastructure in Russia keep changing.
+## Choose one profile
 
-Modular routing rules for Shadowrocket, designed for people who connect from
-Russia.
+| Profile · direct link | Use |
+|---|---|
+| [**Standard**](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/builds/standard.conf) | Ready to use. All 19 core modules included. Russian services go direct. Unmatched traffic uses the proxy. |
+| [**Custom**](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/builds/custom.conf) | Build your own with the [module catalog](docs/modules.md). Until you add rules, even Russian sites default to the proxy. |
 
-## Quick Start
+1. Add your own working server to Shadowrocket. This project provides routing rules only.
+2. Copy one profile link above. Open **Config → +**, paste the link, download and select **Use Config**.
+3. Set global routing to **Config**. Add the desired modules only for Custom.
+4. Check the proxy log. In Standard, expect DIRECT for `web.tdm.mos.ru` and the GitHub policy for `api.github.com`.
 
-1. Install Shadowrocket and add your own working proxy server.
-2. Choose [`minimal.conf`](shadowrocket/builds/minimal.conf),
-   [`advanced.conf`](shadowrocket/builds/advanced.conf),
-   [`full.conf`](shadowrocket/builds/full.conf), [`full_plus.conf`](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/builds/full_plus.conf).
-3. Open the file on GitHub, tap **Raw**, and copy the URL.
-4. Import that URL into Shadowrocket and enable the downloaded configuration.
-5. Test both a `DIRECT` destination and a service expected to use `PROXY`.
+Both profiles use `FINAL,PROXY`. Choose PROXY or DIRECT independently in the Apple and GitHub groups. Custom requires modules 41 and 42 respectively to use these selectors. The Wi-Fi check at `captive.apple.com` stays direct.
 
-Prefer switchable features? Keep your existing configuration and follow the
-[illustrated module installation guide](docs/instructions.md).
+## Moving from 1.x
+
+Existing Minimal, Advanced, Full and Full Plus links remain available. Minimal retains `FINAL,DIRECT`. Switching from Minimal changes unmatched traffic to PROXY. Version 2.0 omits URL rewrites and QUIC blocking.
+
+Keep your current profile and record your enabled modules. Disable 1.x modules before switching, especially 41 and 42. Import the new profile separately. To roll back, disable v2 modules, select the previous profile and restore its enabled modules.
+
+[Illustrated setup](docs/instructions.md) · [Modules](docs/modules.md) · [Personal rules](docs/manual.md) · [Build guide](docs/architecture.md) · [Changes](CHANGELOG.md)
 
 > ### Shadowrocket on the App Store
 >
@@ -31,78 +34,6 @@ Prefer switchable features? Keep your existing configuration and follow the
 > [**View Shadowrocket in the App Store →**](https://apps.apple.com/app/shadowrocket/id932747118)
 >
 > Shadowrocket is a third-party application and is not affiliated with this project.
-
-## Why this project exists
-
-I created this project for my own daily use. Access restrictions in Russia mean
-that some international services need a proxy, while banks, government portals,
-marketplaces, and other Russian services often work more reliably with a Russian
-IP address. Maintaining every exception by hand on an iPhone quickly becomes
-inconvenient.
-
-The project provides two equally supported workflows:
-
-- install a ready-made profile and use it immediately;
-- start with the base configuration and enable or disable independent modules in
-  Shadowrocket with a single tap.
-
-## What is Shadowrocket?
-
-[Shadowrocket](https://apps.apple.com/app/shadowrocket/id932747118) is a paid
-network utility for iOS and iPadOS. It connects to user-provided proxy servers and
-routes traffic according to domain, IP, GeoIP, protocol, and rewrite rules.
-
-This repository contains routing rules only. It does **not** provide a proxy
-server, VPN subscription, credentials, or network access.
-
-## Choose how to use the project
-
-### Ready-made profiles
-
-| Profile | Default behavior | Intended use |
-|---|---|---|
-| [`minimal.conf`](shadowrocket/builds/minimal.conf) | Unmatched traffic uses `DIRECT` | Only common social, messaging, and streaming services use `PROXY` |
-| [`advanced.conf`](shadowrocket/builds/advanced.conf) | Unmatched traffic uses `PROXY` | Russian services stay direct; other traffic uses the proxy |
-| [`full.conf`](shadowrocket/builds/full.conf) | Unmatched traffic uses `PROXY` | Advanced profile plus privacy, crypto, and URL rewrites |
-| [`full_plus.conf`](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/builds/full_plus.conf) | `FINAL,PROXY` | Full with independent routing for Apple and GitHub |
-
-### Independent modules
-
-Every file in [`shadowrocket/modules`](shadowrocket/modules) works independently.
-For example, a user can enable AI and developer tools without enabling streaming,
-or temporarily disable the social and messaging module with one tap.
-
-Some domains intentionally occur in multiple modules so each module remains
-self-contained. The build generator removes identical duplicates from ready-made
-profiles.
-
-- [Human-readable module guide](docs/modules.md)
-- [Technical architecture](docs/architecture.md)
-- [Installation guide](docs/instructions.md)
-- [Custom rules and syntax](docs/manual.md)
-- [Changelog](CHANGELOG.md)
-
-## Full Plus · Apple & GitHub
-
-Use configuration routing and open proxy groups. Select `PROXY` (default) or `DIRECT` separately for Apple and GitHub. Wi-Fi detection via captive.apple.com stays direct. Disabling a standalone module restores the profile rules, usually PROXY in full. Avoid stacking these modules on full_plus.
-
-[`41-apple.conf`](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/41-apple.conf) · [`42-github.conf`](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/42-github.conf)
-
-## Repository layout
-
-```text
-shadowrocket/
-├── base/                  # common configuration foundation
-├── modules/               # independent, switchable modules
-├── builds/                # generated minimal, advanced, full and full_plus profiles
-├── catalog/               # compact module index and Raw URL prefix
-└── custom/                # template for personal rules
-scripts/
-├── build-configs.sh       # deterministic profile generator
-├── validate-rules.py      # strict syntax and structure validator
-├── lint-rules.py          # semantic conflict and ordering checks
-└── check-domains.py       # optional DNS health report
-```
 
 ## Development checks
 
