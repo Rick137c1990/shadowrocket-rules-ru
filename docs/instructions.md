@@ -22,8 +22,7 @@ subscription, credentials, or network access.
 
 Use this option when you want the simplest setup.
 
-1. Choose one of the files in [`shadowrocket/builds`](../shadowrocket/builds):
-   `minimal.conf`, `advanced.conf`, or `full.conf`, `full_plus.conf`.
+1. Choose [Standard](../shadowrocket/builds/standard.conf).
 2. Open the file on GitHub and tap **Raw**.
 3. Copy the Raw URL.
 4. In Shadowrocket, open the **Config** tab and use the download/import action to
@@ -35,6 +34,8 @@ Do not install a ready-made profile as a module. Profiles contain the complete
 configuration; modules are optional additions to an existing configuration.
 
 ## Option B: add independent modules
+
+First install [Custom](../shadowrocket/builds/custom.conf) as above. Disable 1.x modules. Screenshots show the earlier release. Follow the [v2 catalog](modules.md) for module order.
 
 Use this option when you want to enable or disable groups of rules with one tap.
 
@@ -61,7 +62,7 @@ modules can be enabled or disabled with their checkmarks.
 
 ### 4. Paste the Raw URL
 
-Open the required file in [`shadowrocket/modules`](../shadowrocket/modules), tap
+Open the required file in [`shadowrocket/modules/v2`](../shadowrocket/modules/v2), tap
 **Raw** on GitHub, and copy the browser URL. Paste it into **Download from URL**
 and tap **Download**.
 
