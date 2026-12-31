@@ -135,12 +135,13 @@ def lint_across_modules(paths: list[Path]) -> list[Finding]:
 def main() -> int:
     paths = sorted(
         list((CONFIG_ROOT / "base").glob("*.conf"))
-        + list((CONFIG_ROOT / "modules").glob("*.conf"))
+        + list((CONFIG_ROOT / "modules").rglob("*.conf"))
         + list((CONFIG_ROOT / "builds").glob("*.conf"))
     )
     findings = [finding for path in paths for finding in lint_file(path)]
     module_paths = [path for path in paths if config_kind(path) == "module"]
-    findings.extend(lint_across_modules(module_paths))
+    for folder in sorted({p.parent for p in module_paths}):
+        findings.extend(lint_across_modules([p for p in module_paths if p.parent == folder]))
     rank = {"ERROR": 0, "WARNING": 1, "INFO": 2}
     findings.sort(key=lambda item: (rank[item.severity], str(item.path), item.line, item.message))
     for finding in findings:

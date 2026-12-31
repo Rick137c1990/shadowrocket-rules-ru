@@ -18,7 +18,7 @@ MODULES = ROOT / "shadowrocket" / "modules"
 
 def collect_domains() -> list[str]:
     domains: set[str] = set()
-    for path in sorted(MODULES.glob("*.conf")):
+    for path in sorted(MODULES.rglob("*.conf")):
         for rule in iter_rules(parse_config(path)):
             if rule.kind not in {"DOMAIN", "DOMAIN-SUFFIX"}:
                 continue

@@ -39,6 +39,8 @@ class ServiceRouting(unittest.TestCase):
 
     def test_direct(self):
         for path in [ROOT / "modules/20-russian-services.conf", *(ROOT / "builds").glob("*.conf")]:
+            if path.name == "custom.conf":
+                continue  # Bare v2 foundation is covered by test_profiles_v2.
             text = path.read_text()
             for host in ("login.mts.ru", "lk.mts.ru", "lk.ssl.mts.ru", "yota.ru",
                          "t2.ru", "beeline.ru", "megafon.ru", "dentol.ru",

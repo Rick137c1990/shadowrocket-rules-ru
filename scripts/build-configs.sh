@@ -121,4 +121,5 @@ full_modules=(
 generate_build full Full PROXY "${full_modules[@]}"
 generate_build full_plus "Full Plus" PROXY 41-apple.conf 42-github.conf "${full_modules[@]}"
 
-printf 'Generated minimal.conf, advanced.conf, full.conf and full_plus.conf\n'
+python3 "$repo_root/scripts/build_v2.py" "$builds_dir"
+printf 'Generated standard.conf, custom.conf and four legacy profiles\n'

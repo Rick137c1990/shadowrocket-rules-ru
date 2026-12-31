@@ -43,7 +43,7 @@ def error(path: Path, line: int | None, message: str) -> str:
 def config_paths() -> list[Path]:
     return sorted(
         list((CONFIG_ROOT / "base").glob("*.conf"))
-        + list((CONFIG_ROOT / "modules").glob("*.conf"))
+        + list((CONFIG_ROOT / "modules").rglob("*.conf"))
         + list((CONFIG_ROOT / "builds").glob("*.conf"))
         + list((CONFIG_ROOT / "custom").glob("*.conf"))
     )
@@ -113,9 +113,13 @@ def validate_file(path: Path) -> list[str]:
             issues.append(error(path, line.number, "invalid or duplicate proxy group"))
         else:
             groups.add(match[1])
-    if kind == "build" and path.name == "full_plus.conf":
+    if kind == "module" and path.parent.name == "v2":
+        if set(config.sections) != {"Rule"}:
+            issues.append(error(path, None, "v2 core modules may contain only [Rule]"))
+        groups = {"41-apple.conf": {"Apple"}, "42-github.conf": {"GitHub"}}.get(path.name, set())
+    elif kind == "build" and path.name in {"full_plus.conf", "custom.conf", "standard.conf"}:
         if groups != {"Apple", "GitHub"}:
-            issues.append(error(path, None, "full_plus requires both service groups"))
+            issues.append(error(path, None, "profile requires both service groups"))
     elif "Proxy Group" in config.sections:
         issues.append(error(path, None, "unexpected proxy groups"))
 
@@ -175,14 +179,14 @@ def validate_generated_sync() -> list[str]:
             env={**os.environ, "BUILD_OUTPUT_DIR": str(output)},
             stdout=subprocess.DEVNULL,
         )
-        expected_names = {"minimal.conf", "advanced.conf", "full.conf", "full_plus.conf"}
+        expected_names = {"standard.conf", "custom.conf", "minimal.conf", "advanced.conf", "full.conf", "full_plus.conf"}
         actual_names = {path.name for path in (CONFIG_ROOT / "builds").glob("*.conf")}
         if actual_names != expected_names:
             issues.append(error(CONFIG_ROOT / "builds", None, f"expected builds {sorted(expected_names)}, found {sorted(actual_names)}"))
         for name in expected_names:
             committed = CONFIG_ROOT / "builds" / name
             generated = output / name
-            if committed.exists() and generated.exists() and committed.read_bytes() != generated.read_bytes():
+            if not generated.is_file() or not committed.is_file() or committed.read_bytes() != generated.read_bytes():
                 issues.append(error(committed, None, "generated build is out of sync; run scripts/build-configs.sh"))
     return issues
 

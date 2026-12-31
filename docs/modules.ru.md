@@ -1,134 +1,29 @@
-# Описание модулей
+# Модули для Custom 2.0
 
-[English](modules.md) | [Русский](modules.ru.md)
+В Standard всё уже включено. Для Custom скопируйте нужные ссылки из таблицы в **Настройка → Модули → +**. В режиме редактирования перетаскивайте строки за три полоски. Расположите их сверху вниз по номеру, 99 последним. Не смешивайте версии.
 
-Каждый файл является полноценным модулем Shadowrocket: его можно установить,
-включить или отключить независимо от остальных. Модули не содержат `FINAL` и не
-зависят от других необязательных модулей.
+| Модуль · прямая ссылка | Сервисы | Политика |
+|---|---|---|
+| [11-government.conf](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/v2/11-government.conf) | Госуслуги и ТДМ | DIRECT |
+| [12-banks-payments.conf](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/v2/12-banks-payments.conf) | Банки и СБП | DIRECT |
+| [13-health.conf](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/v2/13-health.conf) | Медицина, аптеки и стоматология | DIRECT |
+| [14-telecom.conf](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/v2/14-telecom.conf) | Связь и МТС | DIRECT |
+| [15-retail.conf](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/v2/15-retail.conf) | Магазины и доставка | DIRECT |
+| [16-transport.conf](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/v2/16-transport.conf) | Транспорт | DIRECT |
+| [17-education-work.conf](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/v2/17-education-work.conf) | Учёба и работа | DIRECT |
+| [18-media.conf](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/v2/18-media.conf) | Российские медиасервисы | DIRECT |
+| [20-vk.conf](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/v2/20-vk.conf) | VK и Mail.ru | DIRECT |
+| [21-yandex.conf](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/v2/21-yandex.conf) | Яндекс и Кинопоиск | DIRECT |
+| [30-social-messaging.conf](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/v2/30-social-messaging.conf) | Соцсети и мессенджеры | PROXY |
+| [40-ai-services.conf](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/v2/40-ai-services.conf) | ИИ | PROXY |
+| [41-apple.conf](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/v2/41-apple.conf) | Apple и iCloud | Apple |
+| [42-github.conf](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/v2/42-github.conf) | GitHub и Copilot | GitHub |
+| [43-developer.conf](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/v2/43-developer.conf) | Разработка | PROXY |
+| [50-streaming.conf](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/v2/50-streaming.conf) | Стриминг | PROXY |
+| [60-privacy.conf](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/v2/60-privacy.conf) | Приватность и почта | PROXY |
+| [61-crypto.conf](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/v2/61-crypto.conf) | Криптовалюты | PROXY |
+| [99-geo-ru.conf](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/v2/99-geo-ru.conf) | Домены .ru, .su, .рф и GeoIP RU | DIRECT |
 
-## Быстрый выбор
+Группы 41 и 42 используют селекторы из Custom. Для прямого доступа выберите DIRECT в группе. Отключение модуля возвращает обычную обработку, включая FINAL,PROXY. Модуль 99 охватывает российские домены и IP даже при выключенных узких исключениях. Включение только отдельных модулей ограничивает их действие указанными сервисами.
 
-| Что требуется | Какой модуль включить |
-|---|---|
-| Российские домены и IP-диапазоны напрямую | `10-geo-ru.conf` |
-| Банки, Госуслуги, операторы, маркетплейсы и российские медиасервисы напрямую | `20-russian-services.conf` |
-| VK, Mail.ru, OK и MAX напрямую | `25-vk.conf` |
-| Сервисы Яндекса напрямую | `26-yandex.conf` |
-| Telegram, WhatsApp, Discord, Instagram и другие социальные сервисы через прокси | `30-social-messaging.conf` |
-| ChatGPT, Claude, Gemini и инструменты разработчика через прокси | `40-ai-developer.conf` |
-| YouTube, Netflix, Spotify, Twitch и другой streaming через прокси | `50-streaming.conf` |
-| Privacy, security, VPN и crypto-сервисы через прокси | `60-privacy-crypto.conf` |
-| Перенаправление китайских доменов Google | `90-rewriters.conf` |
-| Диагностика маршрутизации QUIC/HTTP3 | `95-disable-quic.conf` |
-
-Префикс Raw-ссылок:
-
-```text
-https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/
-```
-
-## `10-geo-ru.conf` — российские домены и GeoIP
-
-- **Политика:** `DIRECT`.
-- **Сборки:** minimal, advanced, full, full_plus.
-- **Назначение:** направляет `.ru`, `.su`, `.рф` и российские GeoIP-диапазоны напрямую.
-- **Когда включать:** если большинство российских ресурсов должны обходить прокси.
-- **Особенность:** общие правила страны должны находиться после точных исключений `PROXY`.
-
-## `20-russian-services.conf` — российские сервисы
-
-- **Политика:** `DIRECT`.
-- **Сборки:** minimal, advanced, full, full_plus.
-- **Назначение:** государственные порталы, банки, платежи, больницы, частные клиники, лаборатории,
-  аптеки, ювелирные сети, розничные магазины, маркетплейсы, операторы,
-  транспорт, образование и российские медиасервисы.
-- **Когда включать:** если этим сервисам нужен российский IP или они нестабильно
-  работают через зарубежный прокси.
-- **Особенность:** перед использованием необходимо проверить авторизацию и платежи.
-
-## `25-vk.conf` — экосистема VK
-
-- **Политика:** `DIRECT`.
-- **Сборки:** advanced, full, full_plus.
-- **Назначение:** VK, Mail.ru, Одноклассники, MAX, авторизация и CDN.
-- **Когда включать:** если вся экосистема VK должна использовать единый прямой маршрут.
-- **Пересечение:** часть доменов уже покрывается Geo RU, но явные правила сохраняют
-  самостоятельность модуля и учитывают международную инфраструктуру.
-
-## `26-yandex.conf` — экосистема Яндекса
-
-- **Политика:** `DIRECT`.
-- **Сборки:** advanced, full, full_plus.
-- **Назначение:** основные домены Яндекса, облако, CDN, региональные сервисы,
-  Кинопоиск, Auto.ru, Едадил и Дзен.
-- **Когда включать:** если авторизация, карты, медиа и облако не должны менять маршрут.
-- **Особенность:** модуль намеренно содержит инфраструктуру вне зоны `.ru`.
-
-## `30-social-messaging.conf` — соцсети и мессенджеры
-
-- **Политика:** `PROXY`.
-- **Сборки:** minimal, advanced, full, full_plus.
-- **Назначение:** Telegram, WhatsApp, Meta, X, Discord, TikTok, Viber, Signal,
-  Snapchat, LinkedIn и Google Meet.
-- **Когда включать:** если зарубежным соцсетям и мессенджерам нужен один
-  переключаемый маршрут.
-- **Пересечение:** Signal также находится в Privacy and Crypto, чтобы оба модуля
-  работали самостоятельно.
-- **Особенность:** качество звонков зависит от поддержки UDP и задержки прокси.
-
-## `40-ai-developer.conf` — AI и разработка
-
-- **Политика:** `PROXY`.
-- **Сборки:** advanced, full, full_plus.
-- **Назначение:** OpenAI, Claude, Gemini, Perplexity, Copilot, Grok,
-  GitLab, Docker, npm, PyPI, Stack Overflow, Notion и Medium.
-- **Когда включать:** если AI и инструменты разработчика должны использовать один регион.
-- **Особенность:** правила Google сделаны узкими и не направляют через прокси весь Google.
-
-## Full Plus · Apple & GitHub
-
-В режиме маршрутизации по конфигурации откройте группы прокси. Для Apple и GitHub по отдельности выберите `PROXY` (по умолчанию) или `DIRECT`. Проверка Wi-Fi через captive.apple.com остаётся прямой. При использовании отдельных модулей их отключение возвращает обычные правила профиля. В full это обычно PROXY. Не подключайте эти модули поверх full_plus.
-
-[`41-apple.conf`](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/41-apple.conf) · [`42-github.conf`](https://raw.githubusercontent.com/Rick137c1990/shadowrocket-rules-ru/main/shadowrocket/modules/42-github.conf)
-
-## `50-streaming.conf` — видео и музыка
-
-- **Политика:** `PROXY`.
-- **Сборки:** minimal, advanced, full, full_plus.
-- **Назначение:** YouTube, Netflix, Spotify, Twitch, Disney+, Max, SoundCloud и CDN.
-- **Когда включать:** если зарубежным медиасервисам нужен иностранный маршрут.
-- **Особенность:** streaming расходует много прокси-трафика, а каталог контента
-  зависит от страны прокси.
-
-## `60-privacy-crypto.conf` — privacy и crypto
-
-- **Политика:** `PROXY`.
-- **Сборки:** full, full_plus.
-- **Назначение:** защищённая почта, Signal/Session, Tor, приватный поиск,
-  менеджеры паролей, VPN-сайты, биржи, кошельки и тесты утечек.
-- **Когда включать:** если этим категориям нужен стабильный зарубежный маршрут.
-- **Пересечение:** Signal намеренно повторяется в Social and Messaging.
-- **Особенность:** правило маршрутизации не делает финансовую или приватную
-  активность безопасной и анонимной.
-
-## `90-rewriters.conf` — необязательные перенаправления
-
-- **Политика:** URL Rewrite.
-- **Сборки:** full, full_plus.
-- **Назначение:** перенаправляет китайские домены Google на глобальный Google.
-- **Когда включать:** только если требуется именно это перенаправление.
-- **Особенность:** URL Rewrite изменяет запросы — каждое выражение нужно проверять.
-
-## `95-disable-quic.conf` — отключение QUIC
-
-- **Политика:** `REJECT` для UDP/443.
-- **Сборки:** не входит ни в одну, подключается вручную.
-- **Назначение:** заставляет приложения перейти с QUIC/HTTP3 на TCP.
-- **Когда включать:** для диагностики обхода маршрутизации через UDP/443.
-- **Особенность:** может ухудшить streaming, звонки, игры и общую скорость.
-
-## Намеренные пересечения
-
-Один домен с одинаковой политикой разрешён в нескольких независимых модулях.
-Линтер выводит такое пересечение как `INFO`. Разные политики между модулями дают
-предупреждение, а конфликт внутри готовой сборки считается ошибкой.
+[На главную](../README.ru.md)
